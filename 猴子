@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>猴子百科 - 探索灵长类动物的奇妙世界</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#4a6d2e',
+            secondary: '#8b5a2b',
+            accent: '#ff7e2e',
+            dark: '#1a2639',
+            light: '#f5f5f0'
+          },
+          fontFamily: {
+            sans: ['Noto Sans SC', 'sans-serif'],
+            poppins: ['Poppins', 'sans-serif']
+          },
+        },
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      }
+      .text-shadow-sm {
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+      }
+      .transition-all-300 {
+        transition: all 300ms ease-in-out;
+      }
+      .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+      }
+      .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      .parallax {
+        background-attachment: fixed;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans bg-light text-dark overflow-x-hidden">
+  <!-- 导航栏 -->
+  <header id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center py-4">
+        <a href="#" class="flex items-center space-x-2">
+          <div class="text-primary text-3xl">
+            <i class="fa fa-paw" aria-hidden="true"></i>
+          </div>
+          <span class="text-xl font-bold text-white font-poppins">猴子百科</span>
+        </a>
+        
+        <!-- 桌面导航 -->
+        <nav class="hidden md:flex space-x-8">
+          <a href="#home" class="text-white hover:text-accent transition-colors font-medium">首页</a>
+          <a href="#evolution" class="text-white hover:text-accent transition-colors font-medium">起源演变</a>
+          <a href="#species" class="text-white hover:text-accent transition-colors font-medium">猴子种类</a>
+          <a href="#facts" class="text-white hover:text-accent transition-colors font-medium">趣味知识</a>
+          <a href="#conservation" class="text-white hover:text-accent transition-colors font-medium">保护现状</a>
+        </nav>
+        
+        <!-- 移动端菜单按钮 -->
+        <button id="menu-toggle" class="md:hidden text-white text-2xl focus:outline-none">
+          <i class="fa fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+    
+    <!-- 移动端导航菜单 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg absolute w-full">
+      <div class="container mx-auto px-4 py-4 flex flex-col space-y-4">
+        <a href="#home" class="text-dark hover:text-primary transition-colors font-medium py-2">首页</a>
+        <a href="#evolution" class="text-dark hover:text-primary transition-colors font-medium py-2">起源演变</a>
+        <a href="#species" class="text-dark hover:text-primary transition-colors font-medium py-2">猴子种类</a>
+        <a href="#facts" class="text-dark hover:text-primary transition-colors font-medium py-2">趣味知识</a>
+        <a href="#conservation" class="text-dark hover:text-primary transition-colors font-medium py-2">保护现状</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 英雄区域 -->
+  <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img src="https://picsum.photos/id/237/1920/1080" alt="猴子在森林中" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-b from-black/60 to-primary/40"></div>
+    </div>
+    
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 z-10 text-center">
+      <h1 class="text-[clamp(2.5rem,5vw,4.5rem)] font-bold text-white mb-6 leading-tight text-shadow animate-fade-in">
+        探索猴子的奇妙世界
+      </h1>
+      <p class="text-[clamp(1rem,2vw,1.25rem)] text-white/90 max-w-2xl mx-auto mb-8 text-shadow-sm">
+        从远古的灵长类祖先到现代的各种猴类，了解这些聪明、灵活、社交的生物如何在地球上繁衍生息
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <a href="#evolution" class="px-8 py-3 bg-primary hover:bg-primary/90 text-white font-medium rounded-full transition-all transform hover:scale-105 shadow-lg">
+          了解起源演变
+        </a>
+        <a href="#species" class="px-8 py-3 bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white font-medium rounded-full transition-all transform hover:scale-105 border border-white/50">
+          探索猴子种类
+        </a>
+      </div>
+    </div>
+    
+    <div class="absolute bottom-10 left-0 right-0 flex justify-center animate-bounce">
+      <a href="#intro" class="text-white text-3xl">
+        <i class="fa fa-angle-down" aria-hidden="true"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- 简介区域 -->
+  <section id="intro" class="py-20 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center gap-12">
+        <div class="md:w-1/2">
+          <img src="https://picsum.photos/id/1025/600/400" alt="猴子肖像" class="w-full h-auto rounded-xl shadow-xl transform transition-all duration-500 hover:scale-105">
+        </div>
+        <div class="md:w-1/2">
+          <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-primary mb-6">猴子：自然界的智慧生灵</h2>
+          <p class="text-lg text-dark/80 mb-6 leading-relaxed">
+            猴子是灵长目动物的一个多样化群体，以其聪明才智、敏捷身手和复杂的社会行为而闻名。它们分布在全球各地的森林、山区和热带地区，展现出令人惊叹的适应能力和生存智慧。
+          </p>
+          <p class="text-lg text-dark/80 mb-6 leading-relaxed">
+            作为人类最亲近的动物亲戚之一，猴子在许多方面与我们相似——它们使用工具、解决问题、表达情感，甚至拥有自己的文化传统。通过研究猴子，我们不仅能更好地了解这些迷人的生物，也能更深入地认识人类自身的进化历程。
+          </p>
+          <div class="flex flex-wrap gap-4 mt-8">
+            <div class="flex items-center space-x-2 bg-light rounded-full px-4 py-2 shadow-sm">
+              <i class="fa fa-globe text-primary" aria-hidden="true"></i>
+              <span>分布全球</span>
+            </div>
+            <div class="flex items-center space-x-2 bg-light rounded-full px-4 py-2 shadow-sm">
+              <i class="fa fa-users text-primary" aria-hidden="true"></i>
+              <span>复杂社会</span>
+            </div>
+            <div class="flex items-center space-x-2 bg-light rounded-full px-4 py-2 shadow-sm">
+              <i class="fa fa-lightbulb-o text-primary" aria-hidden="true"></i>
+              <span>高智商</span>
+            </div>
+            <div class="flex items-center space-x-2 bg-light rounded-full px-4 py-2 shadow-sm">
+              <i class="fa fa-leaf text-primary" aria-hidden="true"></i>
+              <span>生态重要</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 起源演变 -->
+  <section id="evolution" class="py-24 bg-gradient-to-b from-light to-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-primary mb-4">猴子的起源与演变</h2>
+        <p class="text-lg text-dark/70 max-w-2xl mx-auto">
+          猴子的进化历程跨越了数千万年，从最初的小型树栖动物逐渐演变为今天多样化的灵长类群体
+        </p>
+      </div>
+      
+      <!-- 进化时间线 -->
+      <div class="relative">
+        <!-- 时间线轴线 -->
+        <div class="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-primary/20"></div>
+        
+        <!-- 时间线节点 -->
+        <div class="space-y-24">
+          <!-- 节点1 -->
+          <div class="relative flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 md:pr-12 md:text-right order-2 md:order-1 mt-6 md:mt-0">
+              <h3 class="text-xl font-bold text-primary mb-3">灵长类动物起源</h3>
+              <p class="text-dark/80">
+                约6500万年前，恐龙灭绝后不久，最早的灵长类动物开始出现。这些小型、夜行性的树栖动物是所有现代灵长类的共同祖先，包括猴子、猿类和人类。
+              </p>
+            </div>
+            <div class="md:w-16 flex justify-center order-1 md:order-2">
+              <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center shadow-lg z-10">
+                <span class="text-white font-bold">1</span>
+              </div>
+            </div>
+            <div class="md:w-1/2 md:pl-12 hidden md:block order-3">
+              <div class="h-64 bg-light rounded-xl shadow-md overflow-hidden">
+                <img src="https://picsum.photos/id/1019/500/300" alt="早期灵长类动物" class="w-full h-full object-cover">
+              </div>
+            </div>
+          </div>
+          
+          <!-- 节点2 -->
+          <div class="relative flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 md:pr-12 hidden md:block order-1">
+              <div class="h-64 bg-light rounded-xl shadow-md overflow-hidden">
+                <img src="https://picsum.photos/id/1024/500/300" alt="原猴亚目" class="w-full h-full object-cover">
+              </div>
+            </div>
+            <div class="md:w-16 flex justify-center order-2">
+              <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center shadow-lg z-10">
+                <span class="text-white font-bold">2</span>
+              </div>
+            </div>
+            <div class="md:w-1/2 md:pl-12 md:text-left order-3 mt-6 md:mt-0">
+              <h3 class="text-xl font-bold text-primary mb-3">原猴亚目分化</h3>
+              <p class="text-dark/80">
+                约5500万年前，灵长类分化为原猴亚目和简鼻亚目。原猴亚目包括狐猴、懒猴等，而简鼻亚目则是猴子、猿类和人类的祖先。
+              </p>
+            </div>
+          </div>
+          
+          <!-- 节点3 -->
+          <div class="relative flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 md:pr-12 md:text-right order-2 md:order-1 mt-6 md:mt-0">
+              <h3 class="text-xl font-bold text-primary mb-3">新大陆猴出现</h3>
+              <p class="text-dark/80">
+                约4000万年前，最早的猴子出现在非洲和亚洲。后来，一些猴子通过漂浮的植被或陆桥到达南美洲，进化成新大陆猴，如卷尾猴和蜘蛛猴。
+              </p>
+            </div>
+            <div class="md:w-16 flex justify-center order-1 md:order-2">
+              <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center shadow-lg z-10">
+                <span class="text-white font-bold">3</span>
+              </div>
+            </div>
+            <div class="md:w-1/2 md:pl-12 hidden md:block order-3">
+              <div class="h-64 bg-light rounded-xl shadow-md overflow-hidden">
+                <img src="https://picsum.photos/id/1016/500/300" alt="新大陆猴" class="w-full h-full object-cover">
+              </div>
+            </div>
+          </div>
+          
+          <!-- 节点4 -->
+          <div class="relative flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 md:pr-12 hidden md:block order-1">
+              <div class="h-64 bg-light rounded-xl shadow-md overflow-hidden">
+                <img src="https://picsum.photos/id/1027/500/300" alt="旧大陆猴" class="w-full h-full object-cover">
+              </div>
+            </div>
+            <div class="md:w-16 flex justify-center order-2">
+              <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center shadow-lg z-10">
+                <span class="text-white font-bold">4</span>
+              </div>
+            </div>
+            <div class="md:w-1/2 md:pl-12 md:text-left order-3 mt-6 md:mt-0">
+              <h3 class="text-xl font-bold text-primary mb-3">旧大陆猴分化</h3>
+              <p class="text-dark/80">
+                约2500万年前，旧大陆猴（如猕猴、狒狒）与猿类祖先分化。旧大陆猴具有独特的特征，如窄鼻、向下的鼻孔和非对生的拇指。
+              </p>
+            </div>
+          </div>
+          
+          <!-- 节点5 -->
+          <div class="relative flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 md:pr-12 md:text-right order-2 md:order-1 mt-6 md:mt-0">
+              <h3 class="text-xl font-bold text-primary mb-3">现代猴类多样化</h3>
+              <p class="text-dark/80">
+                在过去的几百万年中，猴子进一步分化为今天我们所知的超过260个物种，适应了从热带雨林到山区的各种环境，展现出令人惊叹的多样性。
+              </p>
+            </div>
+            <div class="md:w-16 flex justify-center order-1 md:order-2">
+              <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center shadow-lg z-10">
+                <span class="text-white font-bold">5</span>
+              </div>
+            </div>
+            <div class="md:w-1/2 md:pl-12 hidden md:block order-3">
+              <div class="h-64 bg-light rounded-xl shadow-md overflow-hidden">
+                <img src="https://picsum.photos/id/1028/500/300" alt="现代猴类" class="w-full h-full object-cover">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 猴子种类 -->
+  <section id="species" class="py-24 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-primary mb-4">多样化的猴子种类</h2>
+        <p class="text-lg text-dark/70 max-w-2xl mx-auto">
+          从微小的侏儒狨猴到强壮的大猩猩，猴子展现出令人惊叹的多样性
+        </p>
+      </div>
+      
+      <!-- 分类标签 -->
+      <div class="flex flex-wrap justify-center gap-4 mb-12">
+        <button class="species-filter px-6 py-2 rounded-full bg-primary text-white font-medium" data-filter="all">所有种类</button>
+        <button class="species-filter px-6 py-2 rounded-full bg-light hover:bg-primary/10 font-medium transition-colors" data-filter="new-world">新大陆猴</button>
+        <button class="species-filter px-6 py-2 rounded-full bg-light hover:bg-primary/10 font-medium transition-colors" data-filter="old-world">旧大陆猴</button>
+        <button class="species-filter px-6 py-2 rounded-full bg-light hover:bg-primary/10 font-medium transition-colors" data-filter="ape">猿类</button>
+      </div>
+      
+      <!-- 猴子种类卡片 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- 金丝猴 -->
+        <div class="species-card bg-white rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 hover:shadow-xl hover:-translate-y-2" data-category="old-world">
+          <div class="h-56 overflow-hidden">
+            <img src="https://picsum.photos/id/1025/600/400" alt="金丝猴" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-4">
+              <h3 class="text-xl font-bold text-primary">金丝猴</h3>
+              <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">旧大陆猴</span>
+            </div>
+            <p class="text-dark/80 mb-4">
+              金丝猴是中国特有的珍稀灵长类动物，以其金黄色的毛发和独特的面部特征而闻名。它们生活在高山森林中，是群居动物，具有复杂的社会结构。
+            </p>
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="px-2 py-1 bg-light text-dark/70 text-xs rounded-full">中国特有</span>
+              <span class="px-2 py-1 bg-light text-dark/70 text-xs rounded-full">濒危物种</span>
+              <span class="px-2 py-1 bg-light text-dark/70 text-xs rounded-full">高山森林</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 猕猴 -->
+        <div class="species-card bg-white rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 hover:shadow-xl hover:-translate-y-2" data-category="old-world">
+          <div class="h-56 overflow-hidden">
+            <img src="https://picsum.photos/id/1027/600/400" alt="猕猴" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-4">
+              <h3 class="text-xl font-bold text-primary">猕猴</h3>
+              <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">旧大陆猴</span>
+            </div>
+            <p class="text-dark/80 mb-4">
+              猕猴是分布最广泛的灵长类动物之一，适应能力极强，能在各种环境中生存。它们聪明伶俐，会使用工具，具有很强的社会性和记忆力。
+            </p>
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="px-2 py-1 bg-light text-dark/70 text-xs rounded-full">分布广泛</span>
+              <span class="px-2 py-1 bg-light text-dark/70 text-xs rounded-full">高智商</span>
+              <span class="px-2 py-1 bg-light text-dark/70 text-xs rounded-full">杂食性</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 卷尾猴 -->
+        <div class="species-card bg-white rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 hover:shadow-xl hover:-translate-y-2" data-category="new-world">
+          <div class="h-56 overflow-hidden">
+            <img src="https://picsum.photos/id/1019/600/400" alt="卷尾猴" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-4">
+              <h3 class="text-xl font-bold text-primary">卷尾猴</h3>
+              <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">新大陆猴</span>
+            </div>
+            <p class="text-dark/80 mb-4">
+              卷尾猴以其灵活的尾巴而得名，尾巴可以像第五只手一样抓握树枝。它们是南美洲热带雨林中的常见居民，以其智慧和使用工具的能力而闻名。
+            </p>
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="px-2 py-1 bg-light text-dark/70 text-xs rounded-full">尾巴抓握</span>
+              <span class="px-2 py-1 bg-light text-dark/70 text-xs rounded-full">工具使用</span>
+              <span class="px-2 py-1 bg-light text-dark/70 text-xs rounded-full">南美洲</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 长臂猿 -->
+        <div class="species-card bg-white rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 hover:shadow-xl hover:-translate-y-2" data-category="ape">
+          <div class="h-56 overflow-hidden">
+            <img src="https://picsum.photos/id/1028/600/400" alt="长臂猿" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-4">
+              <h3 class="text-xl font-bold text-primary">长臂猿</h3>
+              <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">猿类</span>
+            </div>
+            <p class="text-dark/80 mb-4">
+              长臂猿是树栖灵长类动物，以其极长的手臂和出色的跳跃能力而闻名。它们是亚洲热带雨林中的特有物种，以家庭为单位生活，具有复杂的叫声。
+            </p>
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="px-2 py-1 bg-light text-dark/70 text-xs rounded-full">极长手臂</span>
+              <span class="px-2 py-1 bg-light text-dark/70 text-xs rounded-full">树栖生活</span>
+              <span class="px-2 py-1 bg-light text-dark/70 text-xs rounded-full">亚洲分布</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 狒狒 -->
+        <div class="species-card bg-white rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 hover:shadow-xl hover:-translate-y-2" data-category="old-world">
+          <div class="h-56 overflow-hidden">
+            <img src="https://picsum.photos/id/1024/600/400" alt="狒狒" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-4">
+              <h3 class="text-xl font-bold text-primary">狒狒</h3>
+              <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">旧大陆猴</span>
+            </div>
+            <p class="text-dark/80 mb-4">
+              狒狒是大型地栖猴子，具有强壮的体格和独特的面部特征。它们生活在非洲的草原和半沙漠地区，是高度社会化的动物，具有严格的等级制度。
+            </p>
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="px-2 py-1 bg-light text-dark/70 text-xs rounded-full">地栖生活</span>
+              <span class="px-2 py-1 bg-light text-dark/70 text-xs rounded-full">等级制度</span>
+              <span class="px-2 py-1 bg-light text-dark/70 text-xs rounded-full">非洲分布</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 蜘蛛猴 -->
+        <div class="species-card bg-white rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 hover:shadow-xl hover:-translate-y-2" data-category="new-world">
+          <div class="h-56 overflow-hidden">
+            <img src="https://picsum.photos/id/1016/600/400" alt="蜘蛛猴" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-4">
+              <h3 class="text-xl font-bold text-primary">蜘蛛猴</h3>
+              <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">新大陆猴</span>
+            </div>
+            <p class="text-dark/80 mb-4">
+              蜘蛛猴以其修长的四肢和尾巴而得名，尾巴具有抓握能力，可以作为第五肢使用。它们生活在南美洲的热带雨林中，是出色的跳跃者和攀爬者。
+            </p>
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="px-2 py-1 bg-light text-dark/70 text-xs rounded-full">第五肢尾巴</span>
+              <span class="px-2 py-1 bg-light text-dark/70 text-xs rounded-full">雨林栖息</span>
+              <span class="px-2 py-1 bg-light text-dark/70 text-xs rounded-full">果实为主食</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="text-center mt-12">
+        <button id="load-more" class="px-8 py-3 bg-primary hover:bg-primary/90 text-white font-medium rounded-full transition-all transform hover:scale-105 shadow-lg">
+          查看更多猴子种类
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 趣味知识 -->
+  <section id="facts" class="py-24 bg-gradient-to-b from-light to-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-primary mb-4">猴子的趣味知识</h2>
+        <p class="text-lg text-dark/70 max-w-2xl mx-auto">
+          关于这些聪明灵长类动物的有趣事实和惊人能力
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
+        <div class="bg-white rounded-xl shadow-lg p-8 transform transition-all duration-300 hover:shadow-xl">
+          <div class="flex items-center mb-6">
+            <div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mr-4">
+              <i class="fa fa-brain text-2xl text-primary" aria-hidden="true"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-primary">猴子的智商</h3>
+          </div>
+          <p class="text-dark/80 mb-6">
+            猴子具有令人惊讶的智力水平，某些物种的智商相当于3-4岁的人类儿童。它们能够解决复杂问题、使用工具、学习符号语言，甚至展现出自我认知能力。
+          </p>
+          <div class="bg-light rounded-lg p-4">
+            <p class="text-dark/80 italic">
+              "研究表明，卷尾猴能够理解基本的数学概念，甚至可以进行简单的加法运算。"
+            </p>
+          </div>
+        </div>
+        
+        <div class="bg-white rounded-xl shadow-lg p-8 transform transition-all duration-300 hover:shadow-xl">
+          <div class="flex items-center mb-6">
+            <div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mr-4">
+              <i class="fa fa-users text-2xl text-primary" aria-hidden="true"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-primary">社会结构</h3>
+          </div>
+          <p class="text-dark/80 mb-6">
+            大多数猴子物种都生活在复杂的社会群体中，具有明确的等级制度和社会规则。它们通过梳理毛发、面部表情和声音进行交流，维持群体的稳定和和谐。
+          </p>
+          <div class="bg-light rounded-lg p-4">
+            <p class="text-dark/80 italic">
+              "日本猕猴（雪猴）形成的社会群体可达到200只以上，具有复杂的等级体系和长期的社会记忆。"
+            </p>
+          </div>
+        </div>
+        
+        <div class="bg-white rounded-xl shadow-lg p-8 transform transition-all duration-300 hover:shadow-xl">
+          <div class="flex items-center mb-6">
+            <div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mr-4">
+              <i class="fa fa-cutlery text-2xl text-primary" aria-hidden="true"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-primary">饮食习性</h3>
+          </div>
+          <p class="text-dark/80 mb-6">
+            猴子是杂食性动物，食谱非常多样化，包括水果、坚果、种子、昆虫、小型脊椎动物等。某些物种甚至会使用工具获取食物，如用石头砸开坚果。
+          </p>
+          <div class="bg-light rounded-lg p-4">
+            <p class="text-dark/80 italic">
+              "泰国的长尾猕猴学会了用石头砸开贝类和坚果，这种行为甚至会通过社会学习传递给后代。"
+            </p>
+          </div>
+        </div>
+        
+        <div class="bg-white rounded-xl shadow-lg p-8 transform transition-all duration-300 hover:shadow-xl">
+          <div class="flex items-center mb-6">
+            <div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mr-4">
+              <i class="fa fa-volume-up text-2xl text-primary" aria-hidden="true"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-primary">交流方式</h3>
+          </div>
+          <p class="text-dark/80 mb-6">
+            猴子拥有丰富的交流方式，包括各种叫声、面部表情、身体姿势和触觉交流。某些物种甚至具有方言差异，不同群体的猴子有独特的"口音"。
+          </p>
+          <div class="bg-light rounded-lg p-4">
+            <p class="text-dark/80 italic">
+              "研究发现，肯尼亚不同地区的黑长尾猴对不同捕食者会发出特定的警报叫声，其他猴子能够准确理解这些叫声的含义。"
+            </p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 猴子数据可视化 -->
+      <div class="bg-white rounded-xl shadow-lg p-8">
+        <h3 class="text-2xl font-bold text-primary mb-8 text-center">猴子物种分布</h3>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div>
+            <canvas id="speciesChart" width="400" height="300"></canvas>
+          </div>
+          <div>
+            <canvas id="endangeredChart" width="400" height="300"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 保护现状 -->
+  <section id="conservation" class="py-24 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-primary mb-4">猴子的保护现状</h2>
+        <p class="text-lg text-dark/70 max-w-2xl mx-auto">
+          了解猴子面临的威胁以及保护这些珍贵动物的努力
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
+        <div>
+          <img src="https://picsum.photos/id/1015/600/400" alt="森林砍伐威胁猴子生存" class="w-full h-auto rounded-xl shadow-lg">
+        </div>
+        <div>
+          <h3 class="text-2xl font-bold text-primary mb-6">面临的威胁</h3>
+          <div class="space-y-6">
+            <div class="flex items-start">
+              <div class="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center mr-4 mt-1 flex-shrink-0">
+                <i class="fa fa-tree text-xl text-red-500" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold text-dark mb-2">栖息地丧失</h4>
+                <p class="text-dark/80">
+                  森林砍伐、农业扩张和城市化导致猴子的自然栖息地不断减少和破碎化，严重威胁到许多物种的生存。
+                </p>
+              </div>
+            </div>
+            
+            <div class="flex items-start">
+              <div class="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center mr-4 mt-1 flex-shrink-0">
+                <i class="fa fa-briefcase text-xl text-red-500" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold text-dark mb-2">非法贸易</h4>
+                <p class="text-dark/80">
+                  许多猴子物种面临非法捕捉和贸易的威胁，被当作宠物出售或用于传统药材，导致野生种群数量急剧下降。
+                </p>
+              </div>
+            </div>
+            
+            <div class="flex items-start">
+              <div class="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center mr-4 mt-1 flex-shrink-0">
+                <i class="fa fa-thermometer-three-quarters text-xl text-red-500" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold text-dark mb-2">气候变化</h4>
+                <p class="text-dark/80">
+                  全球气候变暖导致猴子栖息地的温度和降水模式发生变化，影响食物资源和生存条件，迫使某些物种向更高海拔迁移。
+                </p>
+              </div>
+            </div>
+            
+            <div class="flex items-start">
+              <div class="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center mr-4 mt-1 flex-shrink-0">
+                <i class="fa fa-ban text-xl text-red-500" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold text-dark mb-2">人类冲突</h4>
+                <p class="text-dark/80">
+                  随着人类活动范围的扩大，猴子与人类的冲突日益增多，导致猴子被视为害兽而遭到迫害和杀害。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+        <div>
+          <h3 class="text-2xl font-bold text-primary mb-6">保护措施</h3>
+          <div class="space-y-6">
+            <div class="flex items-start">
+              <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center mr-4 mt-1 flex-shrink-0">
+                <i class="fa fa-shield text-xl text-green-500" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold text-dark mb-2">保护区建立</h4>
+                <p class="text-dark/80">
+                  建立自然保护区和国家公园，保护猴子的自然栖息地，为它们提供安全的生存环境。
+                </p>
+              </div>
+            </div>
+            
+            <div class="flex items-start">
+              <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center mr-4 mt-1 flex-shrink-0">
+                <i class="fa fa-gavel text-xl text-green-500" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold text-dark mb-2">法律保护</h4>
+                <p class="text-dark/80">
+                  制定和执行严格的野生动物保护法律，禁止非法捕捉、贸易和杀害猴子，加大对违法行为的处罚力度。
+                </p>
+              </div>
+            </div>
+            
+            <div class="flex items-start">
+              <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center mr-4 mt-1 flex-shrink-0">
+                <i class="fa fa-book text-xl text-green-500" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold text-dark mb-2">教育宣传</h4>
+                <p class="text-dark/80">
+                  开展野生动物保护教育活动，提高公众对猴子保护的认识和重视，减少人类与猴子的冲突。
+                </p>
+              </div>
+            </div>
+            
+            <div class="flex items-start">
+              <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center mr-4 mt-1 flex-shrink-0">
+                <i class="fa fa-flask text-xl text-green-500" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold text-dark mb-2">科学研究</h4>
+                <p class="text-dark/80">
+                  加强对猴子生态习性、种群动态和保护需求的科学研究，为制定有效的保护策略提供科学依据。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <img src="https://picsum.photos/id/1039/600/400" alt="猴子保护工作" class="w-full h-auto rounded-xl shadow-lg">
+        </div>
+      </div>
+      
+      <div class="mt-16 text-center">
+        <a href="#" class="inline-flex items-center justify-center px-8 py-3 bg-accent hover:bg-accent/90 text-white font-medium rounded-full transition-all transform hover:scale-105 shadow-lg">
+          <i class="fa fa-heart mr-2" aria-hidden="true"></i>
+          支持猴子保护
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 订阅区域 -->
+  <section class="py-20 bg-primary/5">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-primary mb-6">订阅猴子百科通讯</h2>
+        <p class="text-lg text-dark/70 mb-8">
+          获取最新的猴子研究、保护工作和趣味知识，加入我们的猴子保护社区
+        </p>
+        <form class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto">
+          <input type="email" placeholder="输入您的邮箱地址" class="flex-grow px-4 py-3 rounded-full border border-primary/20 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-transparent">
+          <button type="submit" class="px-6 py-3 bg-primary hover:bg-primary/90 text-white font-medium rounded-full transition-all transform hover:scale-105 shadow-md whitespace-nowrap">
+            订阅通讯
+          </button>
+        </form>
+        <p class="text-sm text-dark/50 mt-4">
+          我们尊重您的隐私，绝不会向第三方分享您的信息
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="bg-dark text-white py-12">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center space-x-2 mb-6">
+            <div class="text-primary text-3xl">
+              <i class="fa fa-paw" aria-hidden="true"></i>
+            </div>
+            <span class="text-xl font-bold font-poppins">猴子百科</span>
+          </div>
+          <p class="text-white/70 mb-6">
+            致力于传播猴子知识，促进灵长类动物保护，让更多人了解和关注这些聪明的生灵。
+          </p>
+          <div class="flex space-x-4">
+            <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors">
+              <i class="fa fa-facebook" aria-hidden="true"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors">
+              <i class="fa fa-twitter" aria-hidden="true"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors">
+              <i class="fa fa-instagram" aria-hidden="true"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors">
+              <i class="fa fa-youtube-play" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-bold mb-6">快速链接</h3>
+          <ul class="space-y-3">
+            <li><a href="#home" class="text-white/70 hover:text-primary transition-colors">首页</a></li>
+            <li><a href="#evolution" class="text-white/70 hover:text-primary transition-colors">起源演变</a></li>
+            <li><a href="#species" class="text-white/70 hover:text-primary transition-colors">猴子种类</a></li>
+            <li><a href="#facts" class="text-white/70 hover:text-primary transition-colors">趣味知识</a></li>
+            <li><a href="#conservation" class="text-white/70 hover:text-primary transition-colors">保护现状</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-bold mb-6">保护组织</h3>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-white/70 hover:text-primary transition-colors">世界自然基金会</a></li>
+            <li><a href="#" class="text-white/70 hover:text-primary transition-colors">国际灵长类动物学会</a></li>
+            <li><a href="#" class="text-white/70 hover:text-primary transition-colors">保护国际</a></li>
+            <li><a href="#" class="text-white/70 hover:text-primary transition-colors">野生生物保护学会</a></li>
+            <li><a href="#" class="text-white/70 hover:text-primary transition-colors">灵长类动物保护联盟</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-bold mb-6">联系我们</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start">
+              <i class="fa fa-envelope-o text-primary mt-1 mr-3" aria-hidden="true"></i>
+              <span class="text-white/70">info@monkeyencyclopedia.org</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-phone text-primary mt-1 mr-3" aria-hidden="true"></i>
+              <span class="text-white/70">+86 123 4567 8901</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-map-marker text-primary mt-1 mr-3" aria-hidden="true"></i>
+              <span class="text-white/70">北京市海淀区中关村南大街5号</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-white/10 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+        <p class="text-white/50 text-sm">
+          &copy; 2023 猴子百科. 保留所有权利.
+        </p>
+        <div class="flex space-x-6 mt-4 md:mt-0">
+          <a href="#" class="text-white/50 hover:text-white text-sm transition-colors">隐私政策</a>
+          <a href="#" class="text-white/50 hover:text-white text-sm transition-colors">使用条款</a>
+          <a href="#" class="text-white/50 hover:text-white text-sm transition-colors">Cookie政策</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // 导航栏滚动效果
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 100) {
+        navbar.classList.add('bg-dark/90', 'shadow-lg', 'backdrop-blur-sm');
+        navbar.classList.remove('bg-transparent');
+      } else {
+        navbar.classList.add('bg-transparent');
+        navbar.classList.remove('bg-dark/90', 'shadow-lg', 'backdrop-blur-sm');
+      }
+    });
+    
+    // 移动端菜单切换
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      if (mobileMenu.classList.contains('hidden')) {
+        menuToggle.innerHTML = '<i class="fa fa-bars" aria-hidden="true"></i>';
+      } else {
+        menuToggle.innerHTML = '<i class="fa fa-times" aria-hidden="true"></i>';
+      }
+    });
+    
+    // 平滑滚动
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        
+        // 关闭移动菜单（如果打开）
+        if (!mobileMenu.classList.contains('hidden')) {
+          mobileMenu.classList.add('hidden');
+          menuToggle.innerHTML = '<i class="fa fa-bars" aria-hidden="true"></i>';
+        }
+        
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+    
+    // 猴子种类筛选
+    const filterButtons = document.querySelectorAll('.species-filter');
+    const speciesCards = document.querySelectorAll('.species-card');
+    
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        // 更新按钮样式
+        filterButtons.forEach(btn => {
+          btn.classList.remove('bg-primary', 'text-white');
+          btn.classList.add('bg-light', 'hover:bg-primary/10');
+        });
+        button.classList.remove('bg-light', 'hover:bg-primary/10');
+        button.classList.add('bg-primary', 'text-white');
+        
+        const filter = button.getAttribute('data-filter');
+        
+        // 筛选卡片
+        speciesCards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || filter === category) {
+            card.style.display = 'block';
+            setTimeout(() => {
+              card.style.opacity = '1';
+              card.style.transform = 'translateY(0)';
+            }, 50);
+          } else {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            setTimeout(() => {
+              card.style.display = 'none';
+            }, 300);
+          }
+        });
+      });
+    });
+    
+    // 加载更多按钮
+    const loadMoreBtn = document.getElementById('load-more');
+    let cardsLoaded = 6;
+    
+    loadMoreBtn.addEventListener('click', () => {
+      // 模拟加载更多卡片
+      loadMoreBtn.innerHTML = '<i class="fa fa-spinner fa-spin mr-2" aria-hidden="true"></i> 加载中...';
+      
+      setTimeout(() => {
+        // 这里只是演示，实际应用中应该从服务器加载更多数据
+        loadMoreBtn.innerHTML = '查看更多猴子种类';
+        alert('已加载所有猴子种类数据');
+      }, 1500);
+    });
+    
+    // 数据可视化图表
+    window.addEventListener('load', () => {
+      // 猴子物种分布图表
+      const speciesCtx = document.getElementById('speciesChart').getContext('2d');
+      new Chart(speciesCtx, {
+        type: 'bar',
+        data: {
+          labels: ['南美洲', '非洲', '亚洲', '中美洲', '印度次大陆'],
+          datasets: [{
+            label: '猴子物种数量',
+            data: [78, 56, 88, 24, 32],
+            backgroundColor: [
+              'rgba(74, 109, 46, 0.7)',
+              'rgba(139, 90, 43, 0.7)',
+              'rgba(255, 126, 46, 0.7)',
+              'rgba(26, 38, 57, 0.7)',
+              'rgba(74, 109, 46, 0.5)'
+            ],
+            borderColor: [
+              'rgba(74, 109, 46, 1)',
+              'rgba(139, 90, 43, 1)',
+              'rgba(255, 126, 46, 1)',
+              'rgba(26, 38, 57, 1)',
+              'rgba(74, 109, 46, 0.8)'
+            ],
+            borderWidth: 1
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: {
+              position: 'top',
+            },
+            title: {
+              display: true,
+              text: '全球猴子物种分布'
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              title: {
+                display: true,
+                text: '物种数量'
+              }
+            },
+            x: {
+              title: {
+                display: true,
+                text: '地区'
+              }
+            }
+          }
+        }
+      });
+      
+      // 濒危物种图表
+      const endangeredCtx = document.getElementById('endangeredChart').getContext('2d');
+      new Chart(endangeredCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['极危(CR)', '濒危(EN)', '易危(VU)', '近危(NT)', '无危(LC)'],
+          datasets: [{
+            data: [12, 34, 56, 78, 82],
+            backgroundColor: [
+              'rgba(220, 53, 69, 0.8)',
+              'rgba(255, 193, 7, 0.8)',
+              'rgba(40, 167, 69, 0.8)',
+              'rgba(23, 162, 184, 0.8)',
+              'rgba(108, 117, 125, 0.8)'
+            ],
+            borderColor: '#fff',
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: {
+              position: 'top',
+            },
+            title: {
+              display: true,
+              text: '猴子物种保护状态分布'
+            }
+          }
+        }
+      });
+    });
+    
+    // 滚动动画
+    const animateOnScroll = () => {
+      const elements = document.querySelectorAll('.species-card, #intro img, #intro div:last-child');
+      
+      elements.forEach(element => {
+        const elementTop = element.getBoundingClientRect().top;
+        const elementVisible = 150;
+        
+        if (elementTop < window.innerHeight - elementVisible) {
+          element.classList.add('opacity-100', 'translate-y-0');
+          element.classList.remove('opacity-0', 'translate-y-10');
+        }
+      });
+    };
+    
+    // 初始设置
+    document.querySelectorAll('.species-card, #intro img, #intro div:last-child').forEach(element => {
+      element.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+    });
+    
+    // 监听滚动事件
+    window.addEventListener('scroll', animateOnScroll);
+    window.addEventListener('load', animateOnScroll);
+  </script>
+</body>
+</html>
